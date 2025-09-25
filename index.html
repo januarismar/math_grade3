@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Matematika - Bilangan 3 Digit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .number-card {
+            transition: all 0.3s ease;
+        }
+        .number-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .correct-answer {
+            animation: bounce 0.5s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 20%, 60%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            80% { transform: translateY(-5px); }
+        }
+        .wrong-answer {
+            animation: shake 0.5s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-white mb-2">🔢 Belajar Matematika</h1>
+            <p class="text-xl text-white opacity-90">Bilangan 3 Digit & Perbandingan</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex justify-center mb-8">
+            <div class="bg-white rounded-lg p-2 shadow-lg">
+                <button onclick="showSection('names')" id="tab-names" class="px-6 py-3 rounded-md font-semibold transition-all bg-blue-500 text-white">
+                    📝 Nama Bilangan
+                </button>
+                <button onclick="showSection('place')" id="tab-place" class="px-6 py-3 rounded-md font-semibold transition-all text-gray-600 hover:bg-gray-100">
+                    🎯 Nilai Tempat
+                </button>
+                <button onclick="showSection('compare')" id="tab-compare" class="px-6 py-3 rounded-md font-semibold transition-all text-gray-600 hover:bg-gray-100">
+                    ⚖️ Perbandingan
+                </button>
+            </div>
+        </div>
+
+        <!-- Section 1: Nama dan Lambang Bilangan -->
+        <div id="section-names" class="section">
+            <div class="bg-white rounded-xl shadow-xl p-8 mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">📝 Nama dan Lambang Bilangan</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Generator Bilangan -->
+                    <div class="bg-blue-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-blue-800 mb-4">🎲 Generator Bilangan</h3>
+                        <div class="text-center">
+                            <div class="text-6xl font-bold text-blue-600 mb-4" id="generated-number">123</div>
+                            <button onclick="generateRandomNumber()" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition-all">
+                                🎯 Buat Bilangan Baru
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Latihan Menulis Nama -->
+                    <div class="bg-green-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-green-800 mb-4">✍️ Tulis Nama Bilangan</h3>
+                        <input type="text" id="number-name-input" placeholder="Tulis nama bilangan di sini..." 
+                               class="w-full p-3 border-2 border-green-300 rounded-lg mb-4 focus:border-green-500 focus:outline-none">
+                        <button onclick="checkNumberName()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition-all w-full">
+                            ✅ Periksa Jawaban
+                        </button>
+                        <div id="name-result" class="mt-4 text-center font-semibold"></div>
+                    </div>
+                </div>
+
+                <!-- Contoh Bilangan -->
+                <div class="mt-8">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">📚 Contoh Bilangan 3 Digit</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="number-card bg-yellow-100 p-4 rounded-lg text-center border-2 border-yellow-300">
+                            <div class="text-2xl font-bold text-yellow-800">100</div>
+                            <div class="text-sm text-yellow-600">Seratus</div>
+                        </div>
+                        <div class="number-card bg-orange-100 p-4 rounded-lg text-center border-2 border-orange-300">
+                            <div class="text-2xl font-bold text-orange-800">250</div>
+                            <div class="text-sm text-orange-600">Dua Ratus Lima Puluh</div>
+                        </div>
+                        <div class="number-card bg-red-100 p-4 rounded-lg text-center border-2 border-red-300">
+                            <div class="text-2xl font-bold text-red-800">456</div>
+                            <div class="text-sm text-red-600">Empat Ratus Lima Puluh Enam</div>
+                        </div>
+                        <div class="number-card bg-purple-100 p-4 rounded-lg text-center border-2 border-purple-300">
+                            <div class="text-2xl font-bold text-purple-800">999</div>
+                            <div class="text-sm text-purple-600">Sembilan Ratus Sembilan Puluh Sembilan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Nilai Tempat -->
+        <div id="section-place" class="section hidden">
+            <div class="bg-white rounded-xl shadow-xl p-8 mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">🎯 Menentukan Nilai Tempat</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Visualisasi Nilai Tempat -->
+                    <div class="bg-indigo-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-indigo-800 mb-4">🔍 Analisis Bilangan</h3>
+                        <div class="text-center mb-4">
+                            <div class="text-5xl font-bold text-indigo-600 mb-2" id="place-number">456</div>
+                            <button onclick="generatePlaceNumber()" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold transition-all">
+                                🔄 Ganti Bilangan
+                            </button>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-2 mb-4">
+                            <div class="bg-red-200 p-3 rounded-lg text-center">
+                                <div class="text-sm text-red-700 font-semibold">Ratusan</div>
+                                <div class="text-2xl font-bold text-red-800" id="hundreds-digit">4</div>
+                            </div>
+                            <div class="bg-yellow-200 p-3 rounded-lg text-center">
+                                <div class="text-sm text-yellow-700 font-semibold">Puluhan</div>
+                                <div class="text-2xl font-bold text-yellow-800" id="tens-digit">5</div>
+                            </div>
+                            <div class="bg-green-200 p-3 rounded-lg text-center">
+                                <div class="text-sm text-green-700 font-semibold">Satuan</div>
+                                <div class="text-2xl font-bold text-green-800" id="ones-digit">6</div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center text-sm text-gray-600">
+                            <div id="place-breakdown">4 × 100 + 5 × 10 + 6 × 1 = 456</div>
+                        </div>
+                    </div>
+
+                    <!-- Kuis Nilai Tempat -->
+                    <div class="bg-pink-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-pink-800 mb-4">🧩 Kuis Nilai Tempat</h3>
+                        <div class="mb-4">
+                            <div class="text-lg text-gray-700 mb-2">Bilangan: <span class="font-bold text-2xl text-pink-600" id="quiz-number">789</span></div>
+                            <div class="text-md text-gray-600 mb-4" id="quiz-question">Berapa nilai tempat puluhan?</div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <button onclick="checkPlaceAnswer(0)" class="place-option bg-white border-2 border-pink-300 hover:bg-pink-100 p-3 rounded-lg font-semibold transition-all">A</button>
+                            <button onclick="checkPlaceAnswer(1)" class="place-option bg-white border-2 border-pink-300 hover:bg-pink-100 p-3 rounded-lg font-semibold transition-all">B</button>
+                            <button onclick="checkPlaceAnswer(2)" class="place-option bg-white border-2 border-pink-300 hover:bg-pink-100 p-3 rounded-lg font-semibold transition-all">C</button>
+                            <button onclick="checkPlaceAnswer(3)" class="place-option bg-white border-2 border-pink-300 hover:bg-pink-100 p-3 rounded-lg font-semibold transition-all">D</button>
+                        </div>
+                        
+                        <div id="place-result" class="text-center font-semibold mb-4"></div>
+                        <button onclick="generatePlaceQuiz()" class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-lg font-semibold transition-all w-full">
+                            🎲 Soal Baru
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Perbandingan Bilangan -->
+        <div id="section-compare" class="section hidden">
+            <div class="bg-white rounded-xl shadow-xl p-8 mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">⚖️ Membandingkan Bilangan</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Perbandingan Visual -->
+                    <div class="bg-teal-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-teal-800 mb-4">👀 Perbandingan Visual</h3>
+                        <div class="flex items-center justify-center space-x-4 mb-4">
+                            <div class="bg-blue-200 p-4 rounded-lg text-center">
+                                <div class="text-3xl font-bold text-blue-800" id="compare-num1">234</div>
+                            </div>
+                            <div class="text-4xl font-bold text-teal-600" id="compare-symbol">?</div>
+                            <div class="bg-red-200 p-4 rounded-lg text-center">
+                                <div class="text-3xl font-bold text-red-800" id="compare-num2">567</div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-2 mb-4">
+                            <button onclick="selectSymbol('<')" class="symbol-btn bg-white border-2 border-teal-300 hover:bg-teal-100 p-3 rounded-lg font-bold text-xl transition-all">
+                                < <br><span class="text-sm">Lebih Kecil</span>
+                            </button>
+                            <button onclick="selectSymbol('=')" class="symbol-btn bg-white border-2 border-teal-300 hover:bg-teal-100 p-3 rounded-lg font-bold text-xl transition-all">
+                                = <br><span class="text-sm">Sama Dengan</span>
+                            </button>
+                            <button onclick="selectSymbol('>')" class="symbol-btn bg-white border-2 border-teal-300 hover:bg-teal-100 p-3 rounded-lg font-bold text-xl transition-all">
+                                > <br><span class="text-sm">Lebih Besar</span>
+                            </button>
+                        </div>
+                        
+                        <button onclick="generateCompareNumbers()" class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-3 rounded-lg font-semibold transition-all w-full">
+                            🔄 Bilangan Baru
+                        </button>
+                    </div>
+
+                    <!-- Latihan Perbandingan -->
+                    <div class="bg-amber-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-amber-800 mb-4">🏆 Latihan Perbandingan</h3>
+                        <div class="mb-4">
+                            <div class="text-center mb-4">
+                                <span class="text-2xl font-bold text-amber-700" id="quiz-num1">123</span>
+                                <span class="text-2xl font-bold text-gray-500 mx-4">___</span>
+                                <span class="text-2xl font-bold text-amber-700" id="quiz-num2">456</span>
+                            </div>
+                            <div class="text-center text-gray-600 mb-4">Pilih tanda yang tepat:</div>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-2 mb-4">
+                            <button onclick="checkCompareAnswer('<')" class="compare-option bg-white border-2 border-amber-300 hover:bg-amber-100 p-3 rounded-lg font-bold text-xl transition-all"><</button>
+                            <button onclick="checkCompareAnswer('=')" class="compare-option bg-white border-2 border-amber-300 hover:bg-amber-100 p-3 rounded-lg font-bold text-xl transition-all">=</button>
+                            <button onclick="checkCompareAnswer('>')" class="compare-option bg-white border-2 border-amber-300 hover:bg-amber-100 p-3 rounded-lg font-bold text-xl transition-all">></button>
+                        </div>
+                        
+                        <div id="compare-result" class="text-center font-semibold mb-4"></div>
+                        <button onclick="generateCompareQuiz()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold transition-all w-full">
+                            🎯 Soal Baru
+                        </button>
+                        
+                        <div class="mt-4 text-center">
+                            <div class="text-sm text-gray-600">Skor: <span id="score" class="font-bold text-amber-700">0</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center text-white opacity-75 mt-8">
+            <p>🌟 Selamat belajar matematika! Terus berlatih untuk menjadi ahli bilangan! 🌟</p>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentNumber = 123;
+        let currentPlaceNumber = 456;
+        let currentQuizAnswer = '';
+        let score = 0;
+        let placeQuizData = {};
+        let compareQuizData = {};
+
+        // Number names in Indonesian
+        const ones = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan'];
+        const teens = ['sepuluh', 'sebelas', 'dua belas', 'tiga belas', 'empat belas', 'lima belas', 'enam belas', 'tujuh belas', 'delapan belas', 'sembilan belas'];
+        const tens = ['', '', 'dua puluh', 'tiga puluh', 'empat puluh', 'lima puluh', 'enam puluh', 'tujuh puluh', 'delapan puluh', 'sembilan puluh'];
+
+        // Tab navigation
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            
+            // Show selected section
+            document.getElementById(`section-${section}`).classList.remove('hidden');
+            
+            // Update tab styles
+            document.querySelectorAll('[id^="tab-"]').forEach(tab => {
+                tab.className = 'px-6 py-3 rounded-md font-semibold transition-all text-gray-600 hover:bg-gray-100';
+            });
+            document.getElementById(`tab-${section}`).className = 'px-6 py-3 rounded-md font-semibold transition-all bg-blue-500 text-white';
+        }
+
+        // Convert number to Indonesian name
+        function numberToName(num) {
+            if (num === 0) return 'nol';
+            
+            let result = '';
+            
+            // Hundreds
+            const hundreds = Math.floor(num / 100);
+            if (hundreds > 0) {
+                if (hundreds === 1) {
+                    result += 'seratus';
+                } else {
+                    result += ones[hundreds] + ' ratus';
+                }
+            }
+            
+            // Tens and ones
+            const remainder = num % 100;
+            if (remainder > 0) {
+                if (result) result += ' ';
+                
+                if (remainder < 10) {
+                    result += ones[remainder];
+                } else if (remainder < 20) {
+                    result += teens[remainder - 10];
+                } else {
+                    const tensDigit = Math.floor(remainder / 10);
+                    const onesDigit = remainder % 10;
+                    result += tens[tensDigit];
+                    if (onesDigit > 0) {
+                        result += ' ' + ones[onesDigit];
+                    }
+                }
+            }
+            
+            return result;
+        }
+
+        // Generate random 3-digit number
+        function generateRandomNumber() {
+            currentNumber = Math.floor(Math.random() * 900) + 100;
+            document.getElementById('generated-number').textContent = currentNumber;
+            document.getElementById('number-name-input').value = '';
+            document.getElementById('name-result').innerHTML = '';
+        }
+
+        // Check number name answer
+        function checkNumberName() {
+            const userInput = document.getElementById('number-name-input').value.toLowerCase().trim();
+            const correctName = numberToName(currentNumber);
+            const resultDiv = document.getElementById('name-result');
+            
+            if (userInput === correctName) {
+                resultDiv.innerHTML = '<div class="text-green-600 correct-answer">🎉 Benar! Jawaban kamu tepat!</div>';
+            } else {
+                resultDiv.innerHTML = `<div class="text-red-600 wrong-answer">❌ Belum tepat. Jawaban yang benar: <strong>${correctName}</strong></div>`;
+            }
+        }
+
+        // Generate number for place value analysis
+        function generatePlaceNumber() {
+            currentPlaceNumber = Math.floor(Math.random() * 900) + 100;
+            updatePlaceDisplay();
+        }
+
+        // Update place value display
+        function updatePlaceDisplay() {
+            const numStr = currentPlaceNumber.toString();
+            document.getElementById('place-number').textContent = currentPlaceNumber;
+            document.getElementById('hundreds-digit').textContent = numStr[0];
+            document.getElementById('tens-digit').textContent = numStr[1];
+            document.getElementById('ones-digit').textContent = numStr[2];
+            
+            const h = parseInt(numStr[0]);
+            const t = parseInt(numStr[1]);
+            const o = parseInt(numStr[2]);
+            document.getElementById('place-breakdown').textContent = 
+                `${h} × 100 + ${t} × 10 + ${o} × 1 = ${currentPlaceNumber}`;
+        }
+
+        // Generate place value quiz
+        function generatePlaceQuiz() {
+            const number = Math.floor(Math.random() * 900) + 100;
+            const numStr = number.toString();
+            const places = ['ratusan', 'puluhan', 'satuan'];
+            const placeIndex = Math.floor(Math.random() * 3);
+            const place = places[placeIndex];
+            
+            document.getElementById('quiz-number').textContent = number;
+            document.getElementById('quiz-question').textContent = `Berapa nilai tempat ${place}?`;
+            
+            const correctAnswer = parseInt(numStr[placeIndex]);
+            const options = [correctAnswer];
+            
+            // Generate wrong options
+            while (options.length < 4) {
+                const wrongAnswer = Math.floor(Math.random() * 10);
+                if (!options.includes(wrongAnswer)) {
+                    options.push(wrongAnswer);
+                }
+            }
+            
+            // Shuffle options
+            for (let i = options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [options[i], options[j]] = [options[j], options[i]];
+            }
+            
+            placeQuizData = {
+                correctAnswer: correctAnswer,
+                correctIndex: options.indexOf(correctAnswer)
+            };
+            
+            const optionButtons = document.querySelectorAll('.place-option');
+            optionButtons.forEach((btn, index) => {
+                btn.textContent = options[index];
+                btn.className = 'place-option bg-white border-2 border-pink-300 hover:bg-pink-100 p-3 rounded-lg font-semibold transition-all';
+            });
+            
+            document.getElementById('place-result').innerHTML = '';
+        }
+
+        // Check place value answer
+        function checkPlaceAnswer(selectedIndex) {
+            const resultDiv = document.getElementById('place-result');
+            const optionButtons = document.querySelectorAll('.place-option');
+            
+            if (selectedIndex === placeQuizData.correctIndex) {
+                resultDiv.innerHTML = '<div class="text-green-600 correct-answer">🎉 Benar!</div>';
+                optionButtons[selectedIndex].className = 'place-option bg-green-200 border-2 border-green-400 p-3 rounded-lg font-semibold';
+            } else {
+                resultDiv.innerHTML = '<div class="text-red-600 wrong-answer">❌ Coba lagi!</div>';
+                optionButtons[selectedIndex].className = 'place-option bg-red-200 border-2 border-red-400 p-3 rounded-lg font-semibold';
+                optionButtons[placeQuizData.correctIndex].className = 'place-option bg-green-200 border-2 border-green-400 p-3 rounded-lg font-semibold';
+            }
+        }
+
+        // Generate comparison numbers
+        function generateCompareNumbers() {
+            const num1 = Math.floor(Math.random() * 900) + 100;
+            const num2 = Math.floor(Math.random() * 900) + 100;
+            
+            document.getElementById('compare-num1').textContent = num1;
+            document.getElementById('compare-num2').textContent = num2;
+            document.getElementById('compare-symbol').textContent = '?';
+            
+            // Reset button styles
+            document.querySelectorAll('.symbol-btn').forEach(btn => {
+                btn.className = 'symbol-btn bg-white border-2 border-teal-300 hover:bg-teal-100 p-3 rounded-lg font-bold text-xl transition-all';
+            });
+        }
+
+        // Select comparison symbol
+        function selectSymbol(symbol) {
+            const num1 = parseInt(document.getElementById('compare-num1').textContent);
+            const num2 = parseInt(document.getElementById('compare-num2').textContent);
+            
+            document.getElementById('compare-symbol').textContent = symbol;
+            
+            let correct = false;
+            if ((symbol === '<' && num1 < num2) || 
+                (symbol === '=' && num1 === num2) || 
+                (symbol === '>' && num1 > num2)) {
+                correct = true;
+            }
+            
+            // Update button styles
+            document.querySelectorAll('.symbol-btn').forEach(btn => {
+                btn.className = 'symbol-btn bg-white border-2 border-teal-300 hover:bg-teal-100 p-3 rounded-lg font-bold text-xl transition-all';
+            });
+            
+            const selectedBtn = event.target.closest('button');
+            if (correct) {
+                selectedBtn.className = 'symbol-btn bg-green-200 border-2 border-green-400 p-3 rounded-lg font-bold text-xl correct-answer';
+            } else {
+                selectedBtn.className = 'symbol-btn bg-red-200 border-2 border-red-400 p-3 rounded-lg font-bold text-xl wrong-answer';
+            }
+        }
+
+        // Generate comparison quiz
+        function generateCompareQuiz() {
+            const num1 = Math.floor(Math.random() * 900) + 100;
+            const num2 = Math.floor(Math.random() * 900) + 100;
+            
+            document.getElementById('quiz-num1').textContent = num1;
+            document.getElementById('quiz-num2').textContent = num2;
+            
+            if (num1 < num2) {
+                compareQuizData.correctAnswer = '<';
+            } else if (num1 > num2) {
+                compareQuizData.correctAnswer = '>';
+            } else {
+                compareQuizData.correctAnswer = '=';
+            }
+            
+            document.getElementById('compare-result').innerHTML = '';
+            
+            // Reset button styles
+            document.querySelectorAll('.compare-option').forEach(btn => {
+                btn.className = 'compare-option bg-white border-2 border-amber-300 hover:bg-amber-100 p-3 rounded-lg font-bold text-xl transition-all';
+            });
+        }
+
+        // Check comparison answer
+        function checkCompareAnswer(selectedSymbol) {
+            const resultDiv = document.getElementById('compare-result');
+            const selectedBtn = event.target;
+            
+            if (selectedSymbol === compareQuizData.correctAnswer) {
+                resultDiv.innerHTML = '<div class="text-green-600 correct-answer">🎉 Benar! +1 poin</div>';
+                selectedBtn.className = 'compare-option bg-green-200 border-2 border-green-400 p-3 rounded-lg font-bold text-xl correct-answer';
+                score++;
+                document.getElementById('score').textContent = score;
+            } else {
+                resultDiv.innerHTML = '<div class="text-red-600 wrong-answer">❌ Salah! Coba lagi!</div>';
+                selectedBtn.className = 'compare-option bg-red-200 border-2 border-red-400 p-3 rounded-lg font-bold text-xl wrong-answer';
+            }
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            generateRandomNumber();
+            generatePlaceNumber();
+            generatePlaceQuiz();
+            generateCompareNumbers();
+            generateCompareQuiz();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9849341541e28983',t:'MTc1ODc4OTQ4Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
